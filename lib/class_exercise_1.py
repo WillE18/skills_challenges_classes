@@ -20,11 +20,11 @@ class DiaryEntry:
         return math.ceil(word_count/wpm)
 
     def reading_chunk(self, wpm, minutes):
-        reading_time = self.reading_time(wpm)
-        chunk_multiplier = minutes/reading_time
-        chunk_size = int(chunk_multiplier*self.count_words())
-        result = ' '.join(self.contents.split()[self._chunk_start_position:self._chunk_start_position+chunk_size])
-        self._chunk_start_position += chunk_size
         if self._chunk_start_position >= self.count_words():
             self._chunk_start_position = 0
+        words_to_read = wpm * minutes
+        chunk_start = self._chunk_start_position
+        chunk_end = chunk_start + words_to_read
+        result = ' '.join(self.contents.split()[chunk_start:chunk_end])
+        self._chunk_start_position = chunk_end
         return result
