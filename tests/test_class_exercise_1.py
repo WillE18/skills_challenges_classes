@@ -24,9 +24,13 @@ def test_diary_entry_format():
     entry = DiaryEntry('Day One', 'Today I walked the dog.')
     assert entry.format() == 'Day One: Today I walked the dog.'
 
-def test_diary_entry_word_count():
+def test_diary_entry_word_count_excluding_title():
     entry = DiaryEntry('23/5/2022', 'I walked along the beach today.')
     assert entry.count_words() == 6
+
+def test_diary_entry_word_count_including_title():
+    entry = DiaryEntry('23/5/2022', 'I walked along the beach today.')
+    assert entry.count_words(include_title=True) == 7
 
 def test_diary_entry_reading_time_mid_sentence():
     content = """
