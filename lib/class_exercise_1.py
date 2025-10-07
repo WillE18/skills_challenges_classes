@@ -1,3 +1,5 @@
+import math
+
 class DiaryEntry:
     def __init__(self, title, contents):
         if title == '' or contents == '':
@@ -15,7 +17,7 @@ class DiaryEntry:
 
     def reading_time(self, wpm):
         word_count = self.count_words()
-        return word_count/wpm
+        return math.ceil(word_count/wpm)
 
     def reading_chunk(self, wpm, minutes):
         reading_time = self.reading_time(wpm)

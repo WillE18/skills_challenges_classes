@@ -32,6 +32,10 @@ def test_diary_entry_word_count_including_title():
     entry = DiaryEntry('23/5/2022', 'I walked along the beach today.')
     assert entry.count_words(include_title=True) == 7
 
+def test_diary_entry_reading_time_short_sentence():
+    entry = DiaryEntry('9/12/2004', 'Just three words')
+    assert entry.reading_time(2) == 2
+
 def test_diary_entry_reading_time_mid_sentence():
     content = """
     omg i can't believe it, today is new years day. how are we in 2025
@@ -40,7 +44,7 @@ def test_diary_entry_reading_time_mid_sentence():
     this year. Sorry for rambling, goodbye for now diary.
     """
     entry = DiaryEntry('1/1/2025', content)
-    assert entry.reading_time(100) == 0.5
+    assert entry.reading_time(100) == 1
 
 def test_diary_entry_reading_time_long_sentence():
     content = ' '.join(['word' for i in range(0, 1000)])
