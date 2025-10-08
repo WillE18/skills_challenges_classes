@@ -11,11 +11,7 @@ class ToDo:
     def view_all(self):
         if len(self.list) < 1:
             raise Exception('No items in To Do List')
-        string = ''
-        for item in self.list:
-            string += f"{item['title']}: {item['description']}\n"
-        string = string[:-1] #remove last blank line
-        return string
+        return self.list
     def completed(self, title):
         if title not in [item['title'] for item in self.list]:
             raise Exception('No to do item with title Book')

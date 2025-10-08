@@ -39,7 +39,7 @@ def test_view_all_items():
     todo = ToDo()
     todo.add('Bike', 'Take bike to the bike repair shop')
     todo.add('Phone Cable', 'Buy a new phone charger')
-    result = 'Bike: Take bike to the bike repair shop\nPhone Cable: Buy a new phone charger'
+    result = [{'description': 'Take bike to the bike repair shop', 'title': 'Bike'}, {'description': 'Buy a new phone charger', 'title': 'Phone Cable'}]
     assert todo.view_all() == result
 
 def test_complete_valid_item():
@@ -47,7 +47,7 @@ def test_complete_valid_item():
     todo.add('Bike', 'Take bike to the bike repair shop')
     todo.add('Phone Cable', 'Buy a new phone charger')
     todo.completed('Bike')
-    assert todo.view_all() == 'Phone Cable: Buy a new phone charger'
+    assert todo.view_all() == [{'description': 'Buy a new phone charger', 'title': 'Phone Cable'}]
 
 def test_complete_invalid_item():
     todo = ToDo()
